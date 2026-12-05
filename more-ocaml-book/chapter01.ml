@@ -54,6 +54,21 @@ let my_concat sep xs =
   7. Use fold_tree to write a function which calculates the maximum depth of a tree. What is its type?
 *)
 
+type 'a tree =
+  | Leaf
+  | Node of 'a * 'a tree * 'a tree
+
+let rec fold_tree (func: 'a -> 'a -> 'a -> 'a) (init_val: 'a) (xs: 'a tree) =
+  match xs with
+  | Leaf -> init_val
+  | Node (x, left, right) -> func x (fold_tree func init_val left) (fold_tree func init_val right)
+
+let my_tree = Node (1, Node (0, Leaf, Leaf), Node (6, Node (4, Leaf, Leaf), Leaf))
+
+let tree_sum = fold_tree (fun x l r -> x + l + r) 0 my_tree
+
+let tree_size = fold_tree (fun _ l r -> 1 + l + r) 0 my_tree
+
 (*
   8. Compare the time efficiency of one or more of your functions with the system implementation of
   the same function (for example, our fold-based member function vs. List.mem) with regard to both
